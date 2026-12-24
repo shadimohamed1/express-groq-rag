@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Groq SDK Playground</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="brand">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <div>
+              <h1>Groq Playground</h1>
+              <p class="brand-sub">Express + groq-sdk</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="icon-btn mobile-only"
+            id="closeSidebarBtn"
+            aria-label="Close settings"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="status-pill" id="statusPill">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Checking server…</span>
+        </div>
+
+        <div class="controls">
+          <div class="field">
+            <label for="modelSelect">Model</label>
+            <select id="modelSelect" aria-label="Select Groq model">
+              <option value="openai/gpt-oss-20b">openai/gpt-oss-20b</option>
+            </select>
+            <p class="field-hint" id="modelMeta">Loading models…</p>
+          </div>
+
+          <div class="field">
+            <label for="systemPrompt">System Prompt</label>
+            <textarea
+              id="systemPrompt"
+              rows="3"
+              placeholder="Optional instructions for the assistant…"
+            >You are a helpful, concise assistant.</textarea>
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <label for="temperatureRange">Temperature</label>
+              <span class="mono-val" id="temperatureValue">0.7</span>
+            </div>
+            <input
+              type="range"
+              id="temperatureRange"
+              min="0"
+              max="2"
+              step="0.1"
+              value="0.7"
+            />
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <label for="maxTokensInput">Max Tokens</label>
+              <span class="mono-val" id="maxTokensValue">1024</span>
+            </div>
+            <input
+              type="range"
+              id="maxTokensInput"
+              min="64"
+              max="4096"
+              step="64"
+              value="1024"
+            />
+          </div>
+
+          <label class="toggle-field" for="ragToggle">
+            <span>
+              <strong>Use RAG (Qdrant)</strong>
+              <small>Search stored vectors before replying</small>
+            </span>
+            <input type="checkbox" id="ragToggle" checked />
+          </label>
+
+          <div class="field" id="topKField">
+            <div class="field-row">
+              <label for="topKRange">Top-K Matches</label>
+              <span class="mono-val" id="topKValue">3</span>
+            </div>
+            <input type="range" id="topKRange" min="1" max="10" step="1" value="3" />
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button type="button" class="secondary-btn" id="clearChatBtn">New Chat</button>
+        </div>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="topbar">
+          <button
+            type="button"
+            class="icon-btn mobile-only"
+            id="openSidebarBtn"
+            aria-label="Open settings"
+          >
+            ☰
+          </button>
+          <div class="topbar-info">
+            <span class="topbar-model" id="activeModelBadge">openai/gpt-oss-20b</span>
+            <span class="topbar-hint" id="modeBadge">SSE · RAG ON</span>
+          </div>
+          <button type="button" class="ghost-btn" id="topClearBtn">Clear</button>
+        </header>
+
+        <section class="messages" id="messages" aria-live="polite">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-badge">groq-sdk</div>
+            <h2>Test Groq models in seconds</h2>
+            <p>
+              Pick a model on the left, tweak temperature or system prompt, and send a message
+              to see streaming latency and token throughput.
+            </p>
+            <div class="starter-grid">
+              <button
+                type="button"
+                class="starter-chip"
+                data-prompt="Explain the importance of fast language models in 4 concise bullet points."
+              >
+                Explain the importance of fast language models
+              </button>
+              <button
+                type="button"
+                class="starter-chip"
+                data-prompt="Write a minimal Node.js function that chunks text with overlap for RAG."
+              >
+                Write a RAG text-chunking function in JS
+              </button>
+              <button
+                type="button"
+                class="starter-chip"
+                data-prompt="Compare RAG vs fine-tuning in a short markdown table."
+              >
+                Compare RAG vs fine-tuning
+              </button>
+              <button
+                type="button"
+                class="starter-chip"
+                data-prompt="Give me 3 creative app ideas that benefit from ultra-low-latency LLM inference."
+              >
+                App ideas for ultra-fast LLM inference
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <form class="composer" id="chatForm">
+          <div class="composer-box">
+            <textarea
+              id="promptInput"
+              rows="1"
+              placeholder="Ask Groq anything… (Enter to send, Shift+Enter for newline)"
+              required
+            ></textarea>
+            <button type="submit" class="send-btn" id="sendBtn">Send</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
